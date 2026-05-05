@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Cavalerii Templieri</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== STILURI SPECIFICE TESTULUI ===== */
+        #test-container {
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        #progres-bar-wrapper {
+            background: #2c2c2c;
+            border-radius: 20px;
+            height: 8px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        #progres-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #7b0000, #f1d38e);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        #numar-intrebare {
+            font-family: 'Cinzel', serif;
+            color: #f1d38e;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        #card-intrebare {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        #textul-intrebarii {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .varianta {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            background: #f5f0e8;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .varianta:hover:not(:disabled) {
+            background: #7b0000;
+            color: #f1d38e;
+            border-color: #7b0000;
+            transform: translateX(6px);
+        }
+
+        .varianta.corect {
+            background: #1a5c2a !important;
+            color: #fff !important;
+            border-color: #1a5c2a !important;
+        }
+
+        .varianta.gresit {
+            background: #7b0000 !important;
+            color: #fff !important;
+            border-color: #7b0000 !important;
+        }
+
+        .varianta:disabled {
+            cursor: default;
+        }
+
+        #explicatie-box {
+            display: none;
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: #fff8e8;
+            border-left: 4px solid #f1d38e;
+            border-radius: 6px;
+            font-style: italic;
+            color: #555;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        #btn-urmator {
+            display: none;
+            margin-top: 25px;
+            padding: 14px 35px;
+            background: #7b0000;
+            color: #f1d38e;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            letter-spacing: 1px;
+        }
+
+        #btn-urmator:hover {
+            background: #5c0000;
+        }
+
+        /* ===== ECRAN FINAL ===== */
+        #ecran-final {
+            display: none;
+            text-align: center;
+            background: #fff;
+            border-radius: 12px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: slideIn 0.5s ease;
+        }
+
+        #ecran-final h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #7b0000;
+            margin-bottom: 10px;
+        }
+
+        #scor-text {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        #scor-mare {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: #7b0000;
+            font-weight: bold;
+        }
+
+        #mesaj-final {
+            font-style: italic;
+            color: #777;
+            margin: 20px 0;
+        }
+
+        #btn-restart {
+            padding: 14px 35px;
+            background: #7b0000;
+            color: #f1d38e;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #btn-restart:hover { background: #5c0000; }
+
+        #loading {
+            color: #f1d38e;
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            padding: 60px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ordinul Cavalerilor Templieri</h1>
+</header>
+
+<div class="container">
+    <nav>
+        <a href="index.html">Acasă</a>
+        <a href="istorie.html">Istorie</a>
+        <a href="organizare.html">Organizare</a>
+        <a href="legende.html">Legende</a>
+        <a href="sfarsit.html">Sfârșit</a>
+        <a href="test.html" style="background:#7b0000; color:#f1d38e;">⚔ Test</a>
+    </nav>
+
+    <main>
+        <div id="test-container">
+            <div id="loading">⏳ Se încarcă întrebările...</div>
+
+            <!-- CARD ÎNTREBARE -->
+            <div id="bloc-test" style="display:none;">
+                <div id="numar-intrebare"></div>
+                <div id="progres-bar-wrapper">
+                    <div id="progres-bar"></div>
+                </div>
+
+                <div id="card-intrebare">
+                    <div id="textul-intrebarii"></div>
+                    <div id="variante-container"></div>
+                    <div id="explicatie-box"></div>
+                    <button id="btn-urmator" onclick="urmatoareaIntrebare()">Următoarea întrebare →</button>
+                </div>
+            </div>
+
+            <!-- ECRAN FINAL -->
+            <div id="ecran-final">
+                <h2>⚔ Test Finalizat!</h2>
+                <div id="scor-mare"></div>
+                <p id="scor-text"></p>
+                <p id="mesaj-final"></p>
+                <button id="btn-restart" onclick="restartTest()">↺ Încearcă din nou</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="test.js"></script>
+</body>
+</html>

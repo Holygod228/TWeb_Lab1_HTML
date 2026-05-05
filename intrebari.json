@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "intrebare": "În ce an a fost fondat Ordinul Cavalerilor Templieri?",
+    "variante": ["1095", "1119", "1150", "1200"],
+    "corect": 1,
+    "explicatie": "Ordinul a fost fondat în 1119 de Hugo de Payens la Ierusalim, cu scopul de a proteja pelerinii creștini."
+  },
+  {
+    "id": 2,
+    "intrebare": "Care era motto-ul Cavalerilor Templieri?",
+    "variante": [
+      "Deus Vult",
+      "Non nobis Domine, non nobis, sed nomini tuo da gloriam",
+      "In hoc signo vinces",
+      "Dieu et mon droit"
+    ],
+    "corect": 1,
+    "explicatie": "Motto-ul 'Nu nouă, Doamne, nu nouă, ci numelui Tău dă-i slavă' reflecta umilința și devotamentul templierilor."
+  },
+  {
+    "id": 3,
+    "intrebare": "Cine a fost ultimul Mare Maestru al Templierilor?",
+    "variante": ["Hugo de Payens", "Bernard de Clairvaux", "Jacques de Molay", "Philippe le Bel"],
+    "corect": 2,
+    "explicatie": "Jacques de Molay a fost ultimul Mare Maestru, ars pe rug în 1314 din ordinul regelui Filip al IV-lea al Franței."
+  },
+  {
+    "id": 4,
+    "intrebare": "În ce an au fost arestați Cavalerii Templieri în Franța?",
+    "variante": ["1291", "1307", "1312", "1314"],
+    "corect": 1,
+    "explicatie": "Pe 13 octombrie 1307 (vineri!), regele Filip al IV-lea a ordonat arestarea simultană a tuturor templierilor din Franța."
+  },
+  {
+    "id": 5,
+    "intrebare": "Ce simbol era emblematic pentru Cavalerii Templieri?",
+    "variante": ["Crucea neagră", "Crucea roșie pe mantie albă", "Luna secerată", "Sabia de aur"],
+    "corect": 1,
+    "explicatie": "Mantia albă cu cruce roșie era simbolul templierilor — albul reprezenta puritatea, iar roșul martirajul."
+  },
+  {
+    "id": 6,
+    "intrebare": "Ce inovație financiară importantă sunt creditați că au creat templierii?",
+    "variante": ["Moneda de hârtie", "Scrisori de credit (un sistem bancar timpuriu)", "Bursa de valori", "Impozitul pe venit"],
+    "corect": 1,
+    "explicatie": "Templierii au creat un sistem prin care pelerinii depuneau bani în Europa și ridicau suma echivalentă în Țara Sfântă — precursorul sistemului bancar modern."
+  },
+  {
+    "id": 7,
+    "intrebare": "Când a fost desființat oficial Ordinul Templierilor?",
+    "variante": ["1307", "1310", "1312", "1320"],
+    "corect": 2,
+    "explicatie": "La Conciliul de la Vienne din 1312, Papa Clement al V-lea a desființat oficial Ordinul Templierilor prin bula 'Vox in excelso'."
+  }
+]
